@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Loader</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #121212;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card-loader {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      /* Scaled up dimensions */
+      width: 360px;
+      height: 450px;
+      transform: scale(2.5);
+    }
+
+    .playing-card {
+      position: absolute;
+      width: 210px;
+      height: 300px;
+      background-color: #ffffff;
+      border: 4px solid #222;
+      border-radius: 16px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+      box-sizing: border-box;
+      padding: 12px;
+      user-select: none;
+      animation: clean-flat-shuffle 2.4s infinite linear;
+    }
+
+    /* Base Corner Index Styles */
+    .card-corner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.85;
+      font-family: Arial, sans-serif;
+      font-size: 2.1rem;
+      font-weight: bold;
+      position: absolute;
+    }
+
+    /* Position Corners */
+    .top-left {
+      top: 12px;
+      left: 12px;
+    }
+
+    .bottom-right {
+      bottom: 12px;
+      right: 12px;
+      transform: rotate(180deg);
+    }
+
+    /* Center Emblem */
+    .card-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      font-size: 6rem;
+    }
+
+    /* Suit Colors */
+    .spade,
+    .club {
+      color: #111111;
+    }
+    .heart,
+    .diamond {
+      color: #e63946;
+    }
+
+    /* Staggered Delay Timing */
+    .spade {
+      animation-delay: 0s;
+    }
+    .heart {
+      animation-delay: -0.6s;
+    }
+    .club {
+      animation-delay: -1.2s;
+    }
+    .diamond {
+      animation-delay: -1.8s;
+    }
+
+    @keyframes clean-flat-shuffle {
+      0% {
+        transform: translate(0, 0);
+        z-index: 5;
+      }
+      20% {
+        transform: translate(-114px, 72px);
+        z-index: 5;
+      }
+      21% {
+        transform: translate(-114px, 72px);
+        z-index: 1;
+      }
+      45% {
+        transform: translate(0, 0);
+        z-index: 1;
+      }
+      100% {
+        transform: translate(0, 0);
+        z-index: 4;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-loader">
+    <div class="playing-card spade">
+      <div class="card-corner top-left"><span>A</span><span>♠</span></div>
+      <div class="card-center">♠</div>
+      <div class="card-corner bottom-right"><span>A</span><span>♠</span></div>
+    </div>
+
+    <div class="playing-card heart">
+      <div class="card-corner top-left"><span>A</span><span>♥</span></div>
+      <div class="card-center">♥</div>
+      <div class="card-corner bottom-right"><span>A</span><span>♥</span></div>
+    </div>
+
+    <div class="playing-card club">
+      <div class="card-corner top-left"><span>A</span><span>♣</span></div>
+      <div class="card-center">♣</div>
+      <div class="card-corner bottom-right"><span>A</span><span>♣</span></div>
+    </div>
+
+    <div class="playing-card diamond">
+      <div class="card-corner top-left"><span>A</span><span>♦</span></div>
+      <div class="card-center">♦</div>
+      <div class="card-corner bottom-right"><span>A</span><span>♦</span></div>
+    </div>
+  </div>
+
+</body>
+</html>
